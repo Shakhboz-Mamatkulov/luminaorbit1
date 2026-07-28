@@ -1,0 +1,67 @@
+/* ==========================================================================
+   LUMINA ORBIT — Design tokens
+   Palette pulled from orbital photography, not neon: soft ice-blue sunlit
+   atmosphere, near-black deep space, a single violet note at the lens edge.
+   ========================================================================== */
+:root {
+  /* Color */
+  --void: #05070f;
+  --deep-space: #0a0e26;
+  --deep-space-2: #10163a;
+  --panel: rgba(18, 24, 56, 0.55);
+  --panel-border: rgba(158, 186, 255, 0.14);
+  --soft-white: #f3f6fd;
+  --mist: #aab4d6;
+  --ice: #8ec9ff;
+  --ice-dim: #4d7ab8;
+  --violet: #a78bfa;
+  --violet-dim: #6d5aa8;
+  --aurora-pink: #f0abfc;
+  --danger: #ff6b7a;
+
+  --gradient-aurora: linear-gradient(120deg, var(--ice) 0%, var(--violet) 52%, var(--aurora-pink) 100%);
+  --gradient-aurora-soft: linear-gradient(120deg, rgba(142,201,255,0.35), rgba(167,139,250,0.35), rgba(240,171,252,0.28));
+  --gradient-void: radial-gradient(120% 120% at 20% 0%, var(--deep-space-2) 0%, var(--void) 55%, #020308 100%);
+
+  /* Type */
+  --font-display: 'Unbounded', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --fs-2xs: 0.72rem;
+  --fs-xs: 0.82rem;
+  --fs-sm: 0.95rem;
+  --fs-md: 1.05rem;
+  --fs-lg: 1.3rem;
+  --fs-xl: 1.9rem;
+  --fs-2xl: clamp(2.4rem, 5vw, 3.6rem);
+  --fs-3xl: clamp(3rem, 8vw, 6.5rem);
+
+  /* Space */
+  --sp-1: 0.4rem;
+  --sp-2: 0.8rem;
+  --sp-3: 1.4rem;
+  --sp-4: 2.2rem;
+  --sp-5: 3.6rem;
+  --sp-6: 5.6rem;
+  --sp-7: 8.5rem;
+
+  /* Layout */
+  --edge: clamp(1.5rem, 5vw, 5rem);
+  --content-max: 1320px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-orbit: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.6, 0.04, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-slow: 900ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: dark; }
+}

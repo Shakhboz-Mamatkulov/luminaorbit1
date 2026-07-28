@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Orbit — Light The Unknown</title>
+<meta name="description" content="Lumina Orbit is a premium interactive experience — pilot a glowing ship through a field of light, then explore the technology, gallery and stories behind it.">
+<link rel="canonical" href="https://luminaorbit.example/">
+
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070f">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumina Orbit">
+<meta property="og:title" content="Lumina Orbit — Light The Unknown">
+<meta property="og:description" content="Pilot a glowing ship through a field of light, then explore the technology, gallery and stories behind Lumina Orbit.">
+<meta property="og:image" content="https://luminaorbit.example/assets/img/og-image.jpg">
+<meta property="og:url" content="https://luminaorbit.example/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lumina Orbit — Light The Unknown">
+<meta name="twitter:description" content="A premium interactive experience in light and motion.">
+<meta name="twitter:image" content="https://luminaorbit.example/assets/img/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Lumina Orbit",
+  "url": "https://luminaorbit.example/",
+  "description": "A premium interactive experience in light and motion.",
+  "publisher": { "@type": "Organization", "name": "Lumina Orbit", "logo": "https://luminaorbit.example/assets/icons/icon-512.png" }
+}
+</script>
+</head>
+<body>
+
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<div class="aurora-field" aria-hidden="true">
+  <div class="beam b1"></div>
+  <div class="beam b2"></div>
+  <div class="beam b3"></div>
+</div>
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a href="#" class="brand" aria-label="Lumina Orbit — home">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="13" fill="none" stroke="#8ec9ff" stroke-width="2"/>
+      <path d="M7 20a13 13 0 0 1 22-9.5" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="3.2" fill="#f3f6fd"/>
+    </svg>
+    <span>LUMINA ORBIT</span>
+  </a>
+
+  <nav class="main-nav" aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#technology" data-i18n="nav.technology">Technology</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+      <li><a href="#journal" data-i18n="nav.journal">Journal</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="header-actions">
+      <div class="lang-select">
+        <button class="lang-btn" aria-haspopup="true" aria-label="Change language">
+          <span data-current-lang>EN</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </button>
+        <div class="lang-menu glass" role="menu">
+          <button data-lang-option="en" role="menuitem">English</button>
+          <button data-lang-option="fr" role="menuitem">Français</button>
+          <button data-lang-option="de" role="menuitem">Deutsch</button>
+          <button data-lang-option="es" role="menuitem">Español</button>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="#technology" data-i18n="nav.cta">Begin Mission</a>
+      <button class="nav-toggle" aria-label="Open menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-drawer">
+  <button class="mobile-drawer-close btn-ghost" aria-label="Close menu">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a href="#home" data-i18n="nav.home">Home</a>
+  <a href="#technology" data-i18n="nav.technology">Technology</a>
+  <a href="#experience" data-i18n="nav.experience">Experience</a>
+  <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+  <a href="#journal" data-i18n="nav.journal">Journal</a>
+  <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <a class="btn btn-primary" href="#technology" data-i18n="nav.cta">Begin Mission</a>
+</div>
+
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Lumina Orbit</span></span>
+      <h1><span data-i18n="hero.title_1">Light</span> <span class="line2" data-i18n="hero.title_2">The Unknown.</span></h1>
+      <p data-i18n="hero.subtitle">A tiny ship. An endless dark. Six seconds to prove you were made for this.</p>
+      <span class="scroll-hint"><svg class="chevron" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4l5 6 5-6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span data-i18n="hero.scroll">Scroll to explore</span></span>
+    </div>
+
+    <div class="mission-panel glass">
+      <div class="mission-inner">
+        <canvas id="game-canvas" role="img" aria-label="Interactive opening mission: steer a ship through energy rings for six seconds"></canvas>
+        <div class="mission-hud">
+          <div class="hud-top">
+            <span data-i18n="game.prompt" class="hud-prompt">Steer through the rings. Gather the light. Mind the drift.</span>
+            <span class="hud-score"><span data-i18n="game.score">Score</span><span class="value" data-hud-score>0</span></span>
+          </div>
+          <div class="hud-bottom">
+            <span data-i18n="game.keyboard">Arrow keys / WASD</span>
+            <span data-i18n="game.mouse">Move your cursor</span>
+            <span data-i18n="game.touch">Drag to steer</span>
+          </div>
+        </div>
+        <div class="countdown-veil" aria-hidden="true">
+          <span data-i18n="game.go">Go</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mission-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-headline">
+  <div class="mission-modal-card glass">
+    <div class="ring-orbit" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4L12 2z" fill="currentColor"/></svg>
+    </div>
+    <h3 id="modal-headline" data-i18n="modal.headline">Mission Complete</h3>
+    <p class="score-line"><span data-i18n="modal.score_label">Your score</span> — <span data-modal-score>0</span></p>
+    <p class="subtitle" data-i18n="modal.subtitle">Ready to discover more?</p>
+    <button class="btn btn-primary" data-modal-cta data-i18n="modal.cta">Begin Mission</button>
+  </div>
+</div>
+
+<section class="tech-section" id="technology">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="technology.eyebrow">Technology</span></span>
+      <h2 data-i18n="technology.title">Built for the space between light and dark.</h2>
+      <p data-i18n="technology.intro">Three systems work in concert beneath every interaction — quietly, precisely, and always in motion.</p>
+    </div>
+    <div class="tech-grid reveal-stagger">
+      <div class="tech-card glass reveal" style="--i:0">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3 data-i18n="technology.c1_t">Adaptive Light Engine</h3>
+        <p data-i18n="technology.c1_d">Reads ambient brightness and motion to shape every glow, beam and shadow in real time.</p>
+      </div>
+      <div class="tech-card glass reveal" style="--i:1">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3 data-i18n="technology.c2_t">Neural Orbit Sync</h3>
+        <p data-i18n="technology.c2_d">Keeps your place, your progress and your preferences moving with you across every device.</p>
+      </div>
+      <div class="tech-card glass reveal" style="--i:2">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l6-12 4 8 3-5 3 9H4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3 data-i18n="technology.c3_t">Aurora Rendering</h3>
+        <p data-i18n="technology.c3_d">A custom gradient engine that paints light the way it behaves in nature — never flat, never still.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience-section" id="experience">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="experience.eyebrow">Experience</span></span>
+    <h2 data-i18n="experience.title">One system, many moving parts.</h2>
+    <p data-i18n="experience.intro">Drag the orbit, or let it drift on its own. Every point is a piece of what makes Lumina feel alive.</p>
+  </div>
+  <div class="orbit-diagram reveal">
+    <div class="ring-path" aria-hidden="true"></div>
+    <div class="core"><span data-i18n="hero.eyebrow">Lumina Orbit</span></div>
+    <div class="orbit-node glass" tabindex="0">
+      <div class="dot"></div>
+      <div class="label" data-i18n="experience.n1_t">Signal</div>
+      <div class="desc" data-i18n="experience.n1_d">Reads your environment</div>
+    </div>
+    <div class="orbit-node glass" tabindex="0">
+      <div class="dot"></div>
+      <div class="label" data-i18n="experience.n2_t">Sync</div>
+      <div class="desc" data-i18n="experience.n2_d">Follows you everywhere</div>
+    </div>
+    <div class="orbit-node glass" tabindex="0">
+      <div class="dot"></div>
+      <div class="label" data-i18n="experience.n3_t">Render</div>
+      <div class="desc" data-i18n="experience.n3_d">Paints in real time</div>
+    </div>
+    <div class="orbit-node glass" tabindex="0">
+      <div class="dot"></div>
+      <div class="label" data-i18n="experience.n4_t">Respond</div>
+      <div class="desc" data-i18n="experience.n4_d">Reacts to your touch</div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section diagonal-top" style="background:rgba(16,22,58,0.4);">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="features.eyebrow">Features</span></span>
+      <h2 data-i18n="features.title">Why it feels different</h2>
+    </div>
+    <div class="features-grid reveal-stagger">
+      <div class="feature-card glass reveal" style="--i:0"><h3 data-i18n="features.f1_t">Instant Immersion</h3><p data-i18n="features.f1_d">No loading screens. The experience begins the moment you arrive.</p></div>
+      <div class="feature-card glass reveal" style="--i:1"><h3 data-i18n="features.f2_t">Cross-Device Continuity</h3><p data-i18n="features.f2_d">Start on your phone, continue on your desktop, without missing a beat.</p></div>
+      <div class="feature-card glass reveal" style="--i:2"><h3 data-i18n="features.f3_t">Ambient Intelligence</h3><p data-i18n="features.f3_d">Lumina quietly adapts to the light, time and motion around you.</p></div>
+      <div class="feature-card glass reveal" style="--i:3"><h3 data-i18n="features.f4_t">Privacy By Design</h3><p data-i18n="features.f4_d">Nothing about how you play is sold, shared or stored beyond this session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="gallery.eyebrow">Gallery</span></span>
+      <h2 data-i18n="gallery.title">Glimpses of the unknown</h2>
+    </div>
+    <div class="gallery-grid reveal-stagger">
+      <div class="gallery-item reveal" style="--i:0"><img src="assets/img/gallery-1.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g1">First Contact</span></div>
+      <div class="gallery-item reveal" style="--i:1"><img src="assets/img/gallery-2.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g2">Drift Field</span></div>
+      <div class="gallery-item reveal" style="--i:2"><img src="assets/img/gallery-3.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g3">Ring Cascade</span></div>
+      <div class="gallery-item reveal" style="--i:3"><img src="assets/img/gallery-4.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g4">Violet Horizon</span></div>
+      <div class="gallery-item reveal" style="--i:4"><img src="assets/img/gallery-5.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g5">Ice Corridor</span></div>
+      <div class="gallery-item reveal" style="--i:5"><img src="assets/img/gallery-6.jpg" alt="" loading="lazy"><span class="caption" data-i18n="gallery.g6">Deep Orbit</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="journal.eyebrow">Journal</span></span>
+      <h2 data-i18n="journal.title">Behind the scenes</h2>
+      <p data-i18n="journal.intro">Notes from the studio on design, light and motion.</p>
+    </div>
+    <div class="journal-grid reveal-stagger">
+      <a class="journal-card glass reveal" style="--i:0" href="journal.html#p1">
+        <span class="tag" data-i18n="journal.p1_tag">Design</span>
+        <h3 data-i18n="journal.p1_t">Designing light that behaves like light</h3>
+        <p data-i18n="journal.p1_e">Why we built a custom gradient engine instead of using static glows.</p>
+        <span class="date" data-i18n="journal.p1_date">March 2026</span>
+      </a>
+      <a class="journal-card glass reveal" style="--i:1" href="journal.html#p2">
+        <span class="tag" data-i18n="journal.p2_tag">Engineering</span>
+        <h3 data-i18n="journal.p2_t">Six seconds, forty prototypes</h3>
+        <p data-i18n="journal.p2_e">The story behind the opening mission, and why it had to be exactly six seconds.</p>
+        <span class="date" data-i18n="journal.p2_date">February 2026</span>
+      </a>
+      <a class="journal-card glass reveal" style="--i:2" href="journal.html#p4">
+        <span class="tag" data-i18n="journal.p4_tag">Design</span>
+        <h3 data-i18n="journal.p4_t">The case against a replay button</h3>
+        <p data-i18n="journal.p4_e">On designing an opening moment that doesn't ask to be repeated.</p>
+        <span class="date" data-i18n="journal.p4_date">December 2025</span>
+      </a>
+    </div>
+    <p style="margin-top:2.2rem;"><a class="btn btn-ghost glass" href="journal.html" data-i18n="journal.read_more">Read the journal</a></p>
+  </div>
+</section>
+
+<section class="diagonal-top" style="background:rgba(16,22,58,0.4);">
+  <div class="section-inner">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="testimonials.eyebrow">Testimonials</span></span>
+      <h2 data-i18n="testimonials.title">What people feel</h2>
+    </div>
+    <div class="testimonial-grid reveal-stagger">
+      <div class="testimonial-card glass reveal" style="--i:0">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="quote" data-i18n="testimonials.t1_q">I opened it to look for thirty seconds and stayed for twenty minutes.</p>
+        <div class="person"><span class="name" data-i18n="testimonials.t1_n">Wren Castellan</span><span class="role" data-i18n="testimonials.t1_r">Interaction Designer</span></div>
+      </div>
+      <div class="testimonial-card glass reveal" style="--i:1">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="quote" data-i18n="testimonials.t2_q">The orbit diagram is the first product visualisation I've actually wanted to play with.</p>
+        <div class="person"><span class="name" data-i18n="testimonials.t2_n">Iosef Marchetti</span><span class="role" data-i18n="testimonials.t2_r">Product Lead</span></div>
+      </div>
+      <div class="testimonial-card glass reveal" style="--i:2">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <p class="quote" data-i18n="testimonials.t3_q">Rare to see a site this calm still feel this alive.</p>
+        <div class="person"><span class="name" data-i18n="testimonials.t3_n">Adaeze Solberg</span><span class="role" data-i18n="testimonials.t3_r">Creative Director</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="faq.eyebrow">FAQ</span></span>
+      <h2 data-i18n="faq.title">Questions, answered</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">What is Lumina Orbit?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="faq.a1">Lumina Orbit is an interactive experience and design studio project.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Do I need to play the opening mission?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="faq.a2">The mission plays automatically and lasts six seconds.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">Does my score matter?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="faq.a3">Your score is yours to enjoy in the moment.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Which devices are supported?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="faq.a4">Lumina Orbit runs on desktop, tablet and mobile.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Is any personal data collected?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="faq.a5">Only your language preference is stored, locally on your device.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="ring" aria-hidden="true"></span><span data-i18n="contact.eyebrow">Contact</span></span>
+        <h2 data-i18n="contact.title" style="font-family:var(--font-display);font-size:var(--fs-2xl);">Say hello</h2>
+        <p style="margin-top:0.8rem;color:var(--mist);max-width:38ch;" data-i18n="contact.intro">Questions, ideas or collaborations — we read everything.</p>
+        <div class="contact-side glass" style="margin-top:2rem;">
+          <div class="ring-orbit-sm" aria-hidden="true"></div>
+          <p style="color:var(--mist);font-size:var(--fs-sm);">hello@luminaorbit.example</p>
+        </div>
+      </div>
+      <form class="contact-form glass reveal" style="padding:2rem;" novalidate>
+        <div class="field">
+          <label for="name" data-i18n="contact.name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="contact.email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="contact.message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <p class="form-msg" role="status"></p>
+        <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true" width="30" height="30">
+          <circle cx="20" cy="20" r="13" fill="none" stroke="#8ec9ff" stroke-width="2"/>
+          <path d="M7 20a13 13 0 0 1 22-9.5" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="3.2" fill="#f3f6fd"/>
+        </svg>
+        <span>LUMINA ORBIT</span>
+      </a>
+      <p data-i18n="footer.tagline">Light The Unknown.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.explore">Explore</h4>
+      <ul>
+        <li><a href="#technology" data-i18n="nav.technology">Technology</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="journal.html" data-i18n="nav.journal">Journal</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.studio">Studio</h4>
+      <ul>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="#" data-i18n="footer.privacy">Privacy</a></li>
+        <li><a href="#" data-i18n="footer.terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span data-year>2026</span> Lumina Orbit. <span data-i18n="footer.rights">All rights reserved.</span></span>
+    <span>Light The Unknown.</span>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
